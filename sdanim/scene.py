@@ -8,21 +8,30 @@ from manim import (
     RIGHT,
     UP,
     UR,
+    PI,
+    TAU,
     AnimationGroup,
+    Arc,
+    Circle,
+    Create,
     FadeIn,
     FadeOut,
     ReplacementTransform,
+    Restore,
     RoundedRectangle,
     Scene,
     VGroup,
     Write,
+    linear,
 )
 
+from .flow import dim, pulse
 from .icons import check_badge, cross_badge
 from .theme import (
     AMBER,
     BG,
     CYAN,
+    GREEN,
     MUTED,
     PANEL,
     PANEL_EDGE,
@@ -49,11 +58,87 @@ class SystemDesignScene(Scene):
         self.title_mob = None
         self.caption_mob = None
         self.step_mob = None
+        self.checkpoint_mob = None
 
     # ── pacing ───────────────────────────────────────────────────────────
     def beat(self, t: float = 0.6):
         """Short pause between ideas. The style is brisk: 0.4–1.0 s."""
         self.wait(t)
+
+    # ── teaching beats (see references/teaching.md) ─────────────────────
+    def predict(self, question: str, hold: float = 2.5, color=AMBER, size: float = 34):
+        """'Pause and predict': pose the question, then hold while a timer ring
+        fills, so the viewer guesses before the answer. Keep `hold` to 2–3 s.
+
+        Narrate the question in the `say` block *before* calling this, then
+        answer in the next one. Replaces the caption; returns the group.
+        """
+        ring = Circle(radius=0.32).set_stroke(color, 2, 0.35)
+        mark = heading("?", color, 36).move_to(ring)
+        q = script(question, color, size)
+        g = VGroup(VGroup(ring, mark), q).arrange(RIGHT, buff=0.3).to_edge(DOWN, buff=0.4)
+        anims = [FadeIn(g, shift=UP * 0.1)]
+        if self.caption_mob is not None:
+            anims.append(FadeOut(self.caption_mob, shift=UP * 0.1))
+        self.play(*anims, run_time=0.4)
+        timer = Arc(radius=0.32, start_angle=PI / 2, angle=-TAU).set_stroke(color, 4)
+        timer.move_arc_center_to(ring.get_center())
+        self.play(Create(timer), run_time=hold, rate_func=linear)
+        self.play(FadeOut(timer), run_time=0.2)
+        self.caption_mob = g
+        return g
+
+    def checkpoint(self, items, header: str = "so far", size: float = 24):
+        """Running summary card in the top-left corner: one ✓ row per item.
+
+        Call again with a longer list as the lesson grows; rows already shown
+        stay put and only the new ones slide in. `clear_checkpoint()` removes it.
+        """
+        old = self.checkpoint_mob
+        prev = len(old.rows) if old is not None else 0
+        rows = VGroup(*[VGroup(check_badge(GREEN, 0.13), script(t, TEXT, size)).arrange(RIGHT, buff=0.15)
+                        for t in items]).arrange(DOWN, buff=0.12, aligned_edge=LEFT)
+        head = label(header, MUTED, 13)
+        body = VGroup(head, rows).arrange(DOWN, buff=0.18, aligned_edge=LEFT)
+        box = RoundedRectangle(width=body.width + 0.5, height=body.height + 0.4, corner_radius=0.14)
+        box.set_fill(BG, 0.92).set_stroke(PANEL_EDGE, 1.2)
+        body.move_to(box)
+        card = VGroup(box, body).to_corner(UP + LEFT, buff=0.35)
+        card.rows = rows
+        if old is None:
+            self.play(FadeIn(box), FadeIn(head), run_time=0.3)
+        else:
+            # parts were added one by one, so remove the whole family
+            self.remove(*old.get_family())
+            self.add(box, head, *rows[:prev])
+        for r in rows[prev:]:
+            self.play(FadeIn(r, shift=RIGHT * 0.15), run_time=0.35)
+        self.checkpoint_mob = card
+        return card
+
+    def clear_checkpoint(self):
+        if self.checkpoint_mob is not None:
+            card = self.checkpoint_mob
+            self.play(FadeOut(card), run_time=0.3)
+            self.remove(*card.get_family())
+            self.checkpoint_mob = None
+
+    def roll_call(self, pairs, hold: float = 1.0, color=None):
+        """Assembly recap: light each component in turn with its one-line job.
+
+        `pairs` is [(node, "stores short code → long URL"), ...]. Everything
+        else in the list dims while one is named; all are restored at the end.
+        Narrate it as one say-block per component, or pass `hold` to time it.
+        """
+        nodes = [n for n, _ in pairs]
+        for node, job in pairs:
+            others = [n for n in nodes if n is not node]
+            self.play(*[dim(o, 0.25, run_time=0.3) for o in others], run_time=0.3)
+            self.caption(job, color or TEXT)
+            self.play(pulse(node, color), run_time=0.7)
+            self.wait(max(0.0, hold - 0.7))
+            self.play(*[Restore(o) for o in others], run_time=0.3)
+        self.clear_caption()
 
     # ── titles ───────────────────────────────────────────────────────────
     def title_card(self, first: str = "System", second: str = "Design", tag: str | None = None,

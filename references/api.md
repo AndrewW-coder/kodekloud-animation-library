@@ -90,10 +90,13 @@ Positioning tip: when `tiers` would route arrows through cards, place nodes by h
 | `panel(w=12.4, h=5.8)` | faint stage rectangle |
 | `people(left="Interviewer", right="You")` | two small people in bottom corners |
 | `beat(t=0.6)` | pause |
+| `predict(question, hold=2.5)` | "pause and predict": question + filling timer ring in the caption slot; narrate the question just before, answer just after |
+| `checkpoint(items, header="so far")` / `clear_checkpoint()` | running summary card, top-left; call again with a longer list and only new rows animate in |
+| `roll_call([(node, job), ...], hold=1.0)` | assembly recap: each node pulses with its one-line job as caption, the others dim |
 | `wipe(keep=())` | fade everything but `keep` + heading |
 | `wipe_all()` | fade everything, reset heading/caption/step |
 
-`self.title_mob`, `self.caption_mob`, `self.step_mob` hold the current furniture.
+`self.title_mob`, `self.caption_mob`, `self.step_mob`, `self.checkpoint_mob` hold the current furniture.
 
 ## Narration (`sdanim.voice`)
 `class X(NarratedScene)`: everything in `SystemDesignScene` plus:

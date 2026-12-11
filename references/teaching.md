@@ -1,13 +1,20 @@
-# How to explain: the KodeKloud teaching method
+# How to explain: the teaching method
 
-The visual style makes a video look like KodeKloud. **This file is what makes it teach
-like KodeKloud.** Write the explanation first, then animate it. A beautiful animation over
-an unclear script is still an unclear video.
+The visual style makes a video look like KodeKloud. **This file is what makes it teach.**
+Write the explanation first, then animate it. A beautiful animation over an unclear script
+is still an unclear video.
 
-Distilled from KodeKloud's *System Design For Beginners* lesson notes (Load Balancers,
-Stateless vs Stateful, Caching, Message Queues, Sharding, CAP Theorem Without the Math,
-How a Request Actually Travels, Vertical vs Horizontal Scaling) and the Kubernetes courses'
-cluster-architecture lessons (notes.kodekloud.com).
+Sources, all paraphrased (no transcript text is reproduced here):
+- KodeKloud's *System Design For Beginners* lesson notes (Load Balancers, Stateless vs
+  Stateful, Caching, Message Queues, Sharding, CAP Theorem Without the Math, How a Request
+  Actually Travels, Vertical vs Horizontal Scaling) and the Kubernetes cluster-architecture
+  lessons (notes.kodekloud.com).
+- KodeKloud video transcripts: *Kubernetes Ingress Explained Completely For Beginners* and
+  *Design a URL Shortener Like Bitly*.
+- 3Blue1Brown video transcripts: *But how does bitcoin actually work?*, *But what are Hamming
+  codes?*, *But what is a neural network?*, *But what is the Fourier Transform?*,
+  *Transformers, the tech behind LLMs* and *Vectors* (Essence of linear algebra, ch. 1).
+  3b1b contributes ways of **motivating** an idea; keep KodeKloud's brisk **pacing**.
 
 ---
 
@@ -36,6 +43,11 @@ If you can't say what breaks without the thing, you're not ready to explain the 
 | 8 | **Recap** | 2–3 short points plus a one-line takeaway, using **only words already taught**. | "One machine has a ceiling. A load balancer lets many share the work, and skips the dead ones." |
 
 Short topics can merge beats (2+3, 6+7), but never skip 1, 3, 5 or 8.
+
+**Multi-part topics** (anything that ends with 3+ components, such as "design a URL
+shortener", Ingress, consensus, a full request path) don't get a longer arc. They **repeat
+beats 3–6 in a loop**, once per component, using one of the three shapes below. Beats 1–2
+happen once at the start and 7–8 once at the end.
 
 ---
 
@@ -115,6 +127,128 @@ single-server failure; replicas scale reads but not storage; queues decouple but
 
 ---
 
+## Three shapes for multi-part topics
+
+### A. The threat ladder (one misbehaving actor per rung)
+Start from a version so simple it's obviously too trusting, then let a **named actor break
+it in one specific way**. Each break forces exactly one new idea, and that idea is the
+next component. Repeat until the real design stands.
+
+*Shape (rate limiting):* one API, everyone welcome → "Bob's script sends 10,000 requests a
+second and the database falls over" → a limit per user → "Bob makes a thousand accounts"
+→ limit per IP or per API key → "now two servers each count Bob separately" → a shared
+counter store. Every rung is a person doing one thing, not an abstract "what if".
+
+Best for: security, consistency, consensus, rate limiting, auth, anything defined by
+what it defends against.
+
+### B. Pile-up, then collapse
+Solve each small pain with the obvious local workaround, and **let the diagram visibly fill
+up**: a DNS entry here, a proxy there, one load balancer per service, certificates
+configured in three places. Then say the cost out loud (money, teams involved, config
+spread everywhere) and ask what one place could own all of it. The new component appears
+and the clutter **collapses into it**.
+
+*Shape (Ingress):* app on a node port → users shouldn't type IPs (DNS) → or ports (a proxy)
+→ a second service gets its own cloud load balancer (and its own bill) → routing by URL
+needs yet another proxy → HTTPS, but configured where? → "wouldn't it be nicer if all of
+this lived inside the cluster, as config?" → Ingress replaces the stack.
+
+Best for: gateways, service meshes, Ingress, CDNs, platform tools, anything whose
+value is "one place instead of many".
+
+### C. The component tour (design-a-system videos)
+Show the **whole finished architecture for a few seconds first** ("here's where we're
+headed"), then dim it and build it piece by piece. For each piece, use the same four
+steps:
+
+1. **The need**, as a problem in *this* system: "our app has to remember which short code
+   belongs to which long URL."
+2. **The naive option, and why not**: "a regular SQL server works, but you'd pay for it
+   all night while nobody's using it."
+3. **What it is**, in one plain line plus one analogy: "a key-value store, basically a hash
+   map in the cloud."
+4. **Its job here**: "short code in, long URL out."
+
+Then **bridge with the problem the new piece creates**: "we have a database. But who's
+allowed to touch it?" That question *is* the next component. Every 2–3 components, drop a
+`checkpoint` ("so far: …"). End with a **roll call**: each component lights up in turn
+with its one-line job (`roll_call`).
+
+Best for: "design X" videos, cloud architectures, pipelines.
+
+---
+
+## More techniques (from the transcripts)
+
+### 13. "How would you build this yourself?"
+Before naming the real tool, have the viewer design the obvious version: "without
+Ingress, you'd run an nginx box and write routing rules by hand." Then reveal the real
+thing as **that same idea, packaged**. The viewer already understands it because they
+invented it a moment ago. 3b1b builds whole videos this way ("let's invent our own
+currency"); KodeKloud uses it in a single beat.
+
+### 14. Pause and predict
+At the moment the pieces for an answer are all on screen, **ask the question and hold for
+2–3 seconds** before answering: "two people get the same short code. What should
+happen?" Use `self.predict()`. Use it **once or twice per video**, at the genuinely
+satisfying moments, not at every step. Keep it short: a narrated video can't wait long.
+
+### 15. Deflate the jargon
+Define a scary term as the boring thing it really is, and say that's all it is: "a node is
+just a computer in the cluster. That's it." / "'mining' really just means collecting
+transactions, doing a lot of guessing, and announcing the result." Strip the mystique
+first; add the nuance later.
+
+### 16. Give permission to ignore a detail, then pay it off
+Name a detail you're skipping so the viewer doesn't worry about it: "there's a small catch
+with the first slot; ignore it for now." Then **come back to it** before the end. An
+unflagged gap makes viewers think they missed something. A flagged one makes them trust
+you. Also say when a detail isn't needed to *use* the thing, only to understand it.
+
+### 17. Separate the look-alikes out loud
+When two quantities or ideas are easy to confuse, **name both and contrast them on
+screen**: "two different numbers here: how fast requests arrive, and how fast we can
+process them." System-design pairs that need this: latency vs throughput, replica vs
+shard, horizontal vs vertical, timeout vs retry, the controller vs the rules it reads
+(Ingress controller vs Ingress resource), authentication vs authorization.
+
+### 18. Split a concept into its two named halves
+Many tools are "a thing that runs" plus "the config it reads". Name the split explicitly
+and show which half the viewer writes: the Ingress **controller** (you deploy it once)
+vs Ingress **resources** (you write many). Same for scheduler vs pod spec and load
+balancer vs target group. Then add the gotcha that follows: "create rules without
+a controller and nothing happens."
+
+### 19. Small but not too small, then scale it up
+Work the mechanism at a size you can draw (3 servers, 16 slots, 4 shards). Once it's
+understood, **jump to the real numbers in one sentence** to show it holds: "with 256 slots
+you still only need 8 checks." The small version teaches; the scale-up impresses.
+
+### 20. One vivid number when size is the point
+If the argument rests on something being huge or tiny, give **one** comparison the viewer
+can feel, then move on: "a hash with 256 bits has more possible values than there are
+atoms in the observable universe, so guessing is hopeless." One per video.
+
+### 21. Say the goal before the mechanism
+Before showing *how* a component works, say what you'd **hope** it could do: "ideally,
+the load balancer would only send traffic to servers that are actually alive." Then
+build the mechanism that delivers that hope (health checks). The mechanism then reads as
+a solution, not a list of steps.
+
+### 22. One default picture per concept
+Pick one canonical image and promise to reuse it: "whenever I say *shard*, picture one of
+these cabinets." Reuse the same icon, colour and position every time the term comes back,
+across videos in a series. Then translate between the picture and the numbers
+(cabinet ↔ `user_id % 4`) so both views stick.
+
+### 23. Close with scope
+End by saying what was covered and what was deliberately left out: "that's the core
+idea. Real systems add X and Y, which we'll cover next." It gives the viewer a solid
+trunk to hang later details on, and sets up the next video.
+
+---
+
 ## Narration rules (for `self.say`)
 
 - Talk to the viewer: **"you", "your app"**. Use present tense and active voice.
@@ -124,6 +258,11 @@ single-server failure; replicas scale reads but not storage; queues decouple but
 - Don't read the caption aloud. The caption is the *term* or the *rule*; the voice explains it.
 - Prefer "So…", "But…", "Now…" as connectors. These are how a teacher speaks.
 - End lines on the important word, because that's where the bookmark/animation lands.
+- For a predict beat, the `say` block **ends on the question**; call `self.predict()`
+  outside it, and start the next `say` with the answer ("Right: the second write is
+  rejected…").
+- Bridges between components are questions about the *new* gap: "We have a database. But
+  who's allowed to touch it?"
 
 ---
 
@@ -141,6 +280,14 @@ single-server failure; replicas scale reads but not storage; queues decouple but
 | Focus | `dim()` everything not being talked about. If the narration is about the cache, the DB dims |
 | Trade-off / next problem | RED `flash_edge` or `fail` on the new weak point (e.g. the load balancer itself) |
 | Recap | `wipe()` and then `quote()` with the one-line takeaway, or `pros_cons` |
+| Component tour preview | `draw_all` the finished design, hold, then `dim()` everything and rebuild piece by piece |
+| Threat ladder rung | the actor (named `Node("user", "Bob")` in RED) does the bad thing: `send_packet` in RED, then `fail` on the victim |
+| Pile-up | keep every workaround **on screen**, getting busier; then `ReplacementTransform` the whole cluttered group into the one new component |
+| Predict | `self.predict("question?")`: question with a filling timer ring, 2–3 s |
+| Running summary | `self.checkpoint([...])` every 2–3 components; it grows in the top-left |
+| Assembly recap | `self.roll_call([(node, "its one job"), ...])` |
+| Look-alikes | two `mono()` labels or two counters side by side, in different colours, changing differently |
+| Scale-up | `Transform` a small `mono()` number into the real one while the diagram stays put |
 
 ---
 
@@ -156,6 +303,11 @@ Read the script as a beginner who has never heard the topic's name:
 6. Does the recap use **only words the video taught**?
 7. Does every animation **follow the narration**? Nothing should move before it's mentioned
    or after the voice has moved on.
+8. Is every new component **triggered by a specific failure or need** the viewer just saw,
+   by a named actor where possible? (No "next, let's add a cache.")
+9. Is there **one pause-and-predict moment** at the most satisfying point, and does every
+   "ignore this for now" get **paid off** before the end?
+10. If two easily confused terms appear, are they **contrasted out loud**?
 
 If any answer is no, fix the script, not the animation.
 

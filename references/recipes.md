@@ -60,5 +60,19 @@ cluster `panel()`; nodes = rounded rects labelled "Node 1/2"; pods = `container`
 ## DNS resolution
 browser → resolver → root → TLD → authoritative (all `globe`/`server` in a curved chain); `send_packet` hop by hop with a `mono("example.com?")` label moving along, answer `mono("93.184.216.34")` returns GREEN.
 
+## Pile-up, then collapse (multi-part pattern)
+Use for anything whose value is "one place instead of many" (Ingress, API gateway, service mesh).
+1. **It works** · the simplest setup, one request traced · `round_trip`
+2. **Pain → workaround, ×3–5** · each pain gets its local fix *added to the same diagram* (DNS card, proxy, a second LB, a cert badge on each) · `draw_in` each, never `wipe`; let it get busy
+3. **Count the cost** · `pulse` every workaround in turn, RED `mono` tally ("3 LBs · 3 bills · certs in 3 places")
+4. **"Wouldn't it be nice…"** · `self.predict("What if one thing owned all of this?")`
+5. **Collapse** · `ReplacementTransform(VGroup(*workarounds), new_component)`, then replay step 1's trace through it
+
+## Component tour (design-a-system pattern)
+1. **Preview** · `draw_all` the finished architecture · hold 2 s · `dim` it all ("here's where we're headed")
+2. **Per component** · `Restore` + `draw_in` it · caption the need → naive option `fail` → analogy → its job · end on the question that introduces the next one
+3. **Every 2–3 components** · `self.checkpoint([...])`
+4. **End** · `self.roll_call([(node, "one job"), ...])`, then `quote` the rule of thumb
+
 ## Interview framing (meta)
 `people()` in the corners, `panel()`, `quote("will the answer change my design?")`. Good for "requirements → estimates → design" beats.

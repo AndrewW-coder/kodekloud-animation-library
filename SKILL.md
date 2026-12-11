@@ -12,7 +12,7 @@ Turn a system-design idea into a short, narrated-looking Manim video in a recogn
 |---|---|
 | `sdanim/` | Python library: theme, icons, connectors + packet animations, layouts, base scene |
 | `examples/` | Complete, rendering scenes to copy from (`load_balancer.py`, `load_balancer_narrated.py`, `cache_aside.py`, `read_replicas.py`, `gallery.py`) |
-| `references/teaching.md` | **How to explain** (KodeKloud's teaching method): lesson arc, techniques, clarity check, per-topic hooks/analogies/numbers. **Read before writing any script.** |
+| `references/teaching.md` | **How to explain** (KodeKloud + 3Blue1Brown teaching methods): lesson arc, techniques, clarity check, per-topic hooks/analogies/numbers. **Read before writing any script.** |
 | `references/style-guide.md` | The visual language: palette roles, typography, motion, pacing. **Read before designing a scene.** |
 | `references/api.md` | Every helper with signature and example. **Read before writing code.** |
 | `references/recipes.md` | Storyboards for ~15 common system-design topics. Check it for the topic at hand. |
@@ -28,7 +28,10 @@ Skill root: `~/.claude/skills/sysdesign-anim` (on Windows `C:/Users/<you>/.claud
    fix (replay the same trace) → cost / next problem → rule of thumb → recap*. Use the
    topic's row in the "Teaching angles" table for the hook question, analogy, numbers,
    misconception and next problem. Keep the running example ("your photo app") unless the
-   topic needs another. Run the **clarity check** at the end of teaching.md on the script, and
+   topic needs another. **If the topic has 3+ components**, pick one of the three
+   multi-part shapes in teaching.md (threat ladder, pile-up then collapse, component
+   tour) and repeat beats 3–6 per component. Plan **one pause-and-predict** moment
+   (`self.predict`) at the most satisfying reveal. Run the **clarity check** at the end of teaching.md on the script, and
    fix the words before touching any animation. Show the user the script outline in chat.
 2. **Storyboard the visuals onto the script.** Each narration line gets one diagram state + one
    motion that shows exactly what is being said (see "Mapping the explanation onto the
