@@ -50,5 +50,5 @@ class LoadBalancing(SystemDesignScene):
 
         # 5. Takeaway
         self.wipe()
-        self.quote("scale out, not up")
+        self.quote("Can the work be split?")
         self.beat(1.5)

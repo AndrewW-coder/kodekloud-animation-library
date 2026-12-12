@@ -21,7 +21,8 @@ the video for you.
 | `sdanim/` | The Python library: theme, ~30 line-art icons, connectors and packet animations, layouts, a base scene, narration |
 | `sdanim/voice.py` | `NarratedScene` + `with self.say("..."):` for a voiceover synced to the animation (Microsoft Edge neural voices, word-level bookmarks) |
 | `sdanim/pronounce.py` | Makes the voice say tech words right: API → "A P I", QR → "Q R", k8s → "Kubernetes", 50ms → "50 milliseconds" |
-| `references/teaching.md` | **How to explain**: a lesson arc (hook → trace & break → name it → fix → cost → recap), techniques, a clarity checklist, and hooks/analogies/numbers for 14 topics |
+| `references/teaching.md` | Lesson shapes, script critique, visual experiments and topic-specific questions |
+| `sdanim/experiment.py` | Changing values, event rows and a reproducible cache simulation |
 | `references/style-guide.md` | The visual language: palette roles, typography, motion, pacing |
 | `references/api.md` | Every helper with its signature |
 | `references/recipes.md` | Visual storyboards for about 15 system-design topics |
@@ -46,6 +47,20 @@ To use it as a Claude Code skill, clone it into your skills folder instead:
 ```bash
 git clone https://github.com/AndrewW-coder/kodekloud-animation-library.git ~/.claude/skills/sysdesign-anim
 ```
+
+## Start with a question
+
+How many database reads do ten visits need? Run the narrated cache lesson to
+compare ten visits to one photo with visits to ten different photos. Both runs
+start empty. Then watch a cached like count fall behind the database.
+
+```bash
+.venv/Scripts/manim -ql examples/cache_aside_narrated.py CacheExperiment
+```
+
+Use [the cache lesson](examples/cache_aside_narrated.py) as a template for
+controlled comparisons. For a failure investigation, see [the missing like](examples/read_replicas.py).
+For a design trade-off, see [equal turns with unequal jobs](examples/load_balancer_narrated.py).
 
 ## Render an example
 

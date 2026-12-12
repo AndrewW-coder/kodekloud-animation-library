@@ -130,3 +130,24 @@ with self.say("Six requests arrive, one after another.") as t:
 - `Connector` endpoints are computed when it's created. If you move nodes afterwards,
   build a new connector (or `Transform(old, Connector(a, b))`).
 - No `Tex`/`MathTex`.
+
+## Visual experiments
+
+Import these helpers from `sdanim`. See `examples/cache_aside_narrated.py`.
+
+- `Readout(title, value, color=CYAN, width=3.4)` displays a short value or count.
+  Move the card before calling `self.play(card.change(value, color=None))`.
+- `TraceRow(title, count, width=0.85)` reserves one box per event. Align rows
+  using `row.cells.get_center()`. Position first, then reveal each zero-based
+  index once with `self.play(row.reveal(index, value, color=AMBER))`.
+- `cache_trace(keys)` yields `(key, hit, cumulative_database_reads)` for each
+  sequential request. Each call starts empty. Keys must be hashable. This model
+  has no expiry, eviction, concurrent misses or writes.
+
+```python
+reads = Readout("Database reads", 0).shift(UP)
+events = TraceRow("Photo", 4).shift(DOWN)
+self.play(FadeIn(reads), FadeIn(events))
+for i, (key, hit, total) in enumerate(cache_trace("AABA")):
+    self.play(events.reveal(i, key, GREEN if hit else AMBER), reads.change(total))
+```

@@ -11,10 +11,10 @@ Lesson arc:
   option 1       scale up: bigger box              -> ceiling + single point of failure
   option 2       scale out: copies                 -> "which one answers Alan?"
   name it        load balancer = just a server that forwards; trace Alan's request
-  how            round robin, counters: 100 requests / 10 servers = ~10 each
+  how            round robin, counters and unequal work
   but…           server dies -> health check ("are you alive?") -> skipped
   cost           the load balancer is itself a single point of failure
-  recap          scale up vs out, load balancer, health checks -> "scale out, not up"
+  recap          scale up vs out, load balancer, health checks -> "Can the work be split?"
 """
 from manim import *
 from sdanim import *
@@ -73,7 +73,7 @@ class LoadBalancingNarrated(NarratedScene):
         alan = Node("phone", "Alan", size=0.8)
         lb = Node("lb", "Load balancer", card=True)
         pool = [Node("server", f"Server {i}", size=0.7, label_size=15) for i in (1, 2, 3)]
-        tiers(alan, lb, pool, x_buff=2.4, y_buff=0.45)   # final layout, LB slot left empty for now
+        tiers(alan, lb, pool, x_buff=2.4, y_buff=0.8)   # final layout, LB slot left empty for now
         question = mono("?", AMBER, 64).move_to(lb)
 
         with self.say("The other idea is to run <bookmark mark='copies'/>several copies of your app "
@@ -118,9 +118,8 @@ class LoadBalancingNarrated(NarratedScene):
         # ── 5. How it picks: round robin, with counters ───────────────────────
         counts = [0, 0, 0]
         ctrs = [mono("0", AMBER, 22).next_to(s, UP, buff=0.18) for s in pool]
-        with self.say("How does it pick? The simplest way is round robin: taking turns. "
-                      "One, two, three, then back to one. So with ten servers and a hundred "
-                      "requests, each server gets about ten."):
+        with self.say("How does it pick? Let's start a fresh count and take turns. "
+                      "One, two, three, then back to one. That's round robin."):
             self.show_title("Round robin", PINK)
             self.caption("Round robin = take turns")
             self.play(*[FadeIn(m) for m in ctrs], run_time=0.4)
@@ -131,7 +130,23 @@ class LoadBalancingNarrated(NarratedScene):
                 self.play(send_packet(c_in, AMBER, 0.45), run_time=0.45)
                 self.play(send_packet(c_out[s], AMBER, 0.5), pulse(pool[s]),
                           Transform(ctrs[s], new), run_time=0.5)
-            self.caption("100 requests / 10 servers = about 10 each")
+            self.caption("Six requests, two per server")
+        with self.say("Suppose one of server one's requests resizes a photo and takes nine seconds. "
+                      "Every other request takes one second. Which server has the most work?"):
+            self.caption("One resize takes 9 seconds. Each other job takes 1.")
+        self.predict("Which server has the most work?")
+        self.clear_caption()
+        with self.say("Server one has nine plus one, ten seconds of work. The others have two each. "
+                      "Taking turns balances the count. That works well when jobs cost about the same."):
+            for i, counter in enumerate(ctrs):
+                cost = 9 + counts[i] - 1 if i == 0 else counts[i]
+                value = mono(f"{cost}s work", AMBER if i == 0 else GREEN, 17)
+                self.play(Transform(counter, value.move_to(counter)), run_time=0.5)
+            self.caption("Equal counts can hide unequal work", AMBER)
+        with self.say("If the balancer can estimate unfinished work, it could send the next "
+                      "request to a less busy server."):
+            self.play(pulse(pool[1], GREEN))
+            self.caption("Consider the work still waiting")
 
         # ── 6. But… a server dies: health checks ─────────────────────────────
         with self.say("But what if a server dies? Every few seconds, the load balancer asks each "
@@ -143,7 +158,7 @@ class LoadBalancingNarrated(NarratedScene):
             self.caption("Health check = \"are you alive?\"", GREEN)
 
         with self.say("When server two <bookmark mark='fail'/>stops answering, it's taken out of rotation, "
-                      "<bookmark mark='skip'/>and requests only go to the healthy servers. Alan never notices."):
+                      "<bookmark mark='skip'/>and requests only go to the healthy servers. A request sent before detection can still fail."):
             self.wait_until_bookmark("fail")
             self.play(send_packet(c_out[1], MUTED, 0.6), run_time=0.6)
             anim, _ = fail(pool[1])
@@ -156,7 +171,7 @@ class LoadBalancingNarrated(NarratedScene):
 
         # ── 7. The cost / next problem ────────────────────────────────────────
         with self.say("There's one catch. <bookmark mark='spof'/>The load balancer itself is now "
-                      "a single point of failure, so real systems run two of them, "
+                      "a single point of failure, so one option is to run two of them, "
                       "ready to take over for each other."):
             self.show_title("The catch", RED)
             self.wait_until_bookmark("spof")
@@ -169,11 +184,16 @@ class LoadBalancingNarrated(NarratedScene):
                       "Scaling out adds more machines, and a load balancer spreads requests "
                       "across them, while health checks skip any that are down."):
             self.show_title("Recap", CYAN)
-            self.pros_cons(
-                ["Scale out: add machines", "Load balancer spreads requests", "Health checks skip dead servers"],
-                ["Scale up: hits a ceiling", "One server = single point of failure"],
-            )
+            points = VGroup(*[
+                script(line, TEXT, 35) for line in (
+                    "Scale up with a bigger machine",
+                    "Scale out by sharing requests across machines",
+                    "Check which machines are healthy",
+                )
+            ]).arrange(DOWN, buff=0.55)
+            self.play(LaggedStart(*[FadeIn(p) for p in points], lag_ratio=0.8), run_time=6)
         self.wipe()
-        with self.say("When one machine isn't enough: scale out, not up."):
-            self.quote("scale out, not up")
+        with self.say("A bigger machine can buy time. Before adding more machines, ask if you can split the work."):
+            self.show_title("Choosing a strategy")
+            self.quote("Can the work be split?")
         self.beat(1)

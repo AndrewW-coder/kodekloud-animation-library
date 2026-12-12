@@ -23,20 +23,19 @@ Skill root: `~/.claude/skills/sysdesign-anim` (on Windows `C:/Users/<you>/.claud
 
 ## Workflow
 
-1. **Script the explanation first**, before any visuals, following `references/teaching.md`:
-   problem before solution, and the lesson arc *hook → baseline → trace & break → name it →
-   fix (replay the same trace) → cost / next problem → rule of thumb → recap*. Use the
-   topic's row in the "Teaching angles" table for the hook question, analogy, numbers,
-   misconception and next problem. Keep the running example ("your photo app") unless the
-   topic needs another. **If the topic has 3+ components**, pick one of the three
-   multi-part shapes in teaching.md (threat ladder, pile-up then collapse, component
-   tour) and repeat beats 3–6 per component. Plan **one pause-and-predict** moment
-   (`self.predict`) at the most satisfying reveal. Run the **clarity check** at the end of teaching.md on the script, and
-   fix the words before touching any animation. Show the user the script outline in chat.
-2. **Storyboard the visuals onto the script.** Each narration line gets one diagram state + one
-   motion that shows exactly what is being said (see "Mapping the explanation onto the
-   animation" in teaching.md). Use `references/recipes.md` for layouts and motions. Nothing
-   moves before it's mentioned; keep the same layout between "broken" and "fixed".
+1. **Plan the explanation.** Read `references/teaching.md`. Share a short outline with
+   the viewer's starting knowledge, one question they should be able to answer by the end,
+   a likely wrong guess, the evidence that will resolve it and a new case to try.
+   Choose a lesson shape to fit the question. See `examples/cache_aside_narrated.py`
+   for an experiment and `examples/load_balancer_narrated.py` for a design decision.
+2. **Draft, challenge, then storyboard.** Write the narration before code. Give the
+   viewer a reason to care, trace one concrete event, then stop at a genuine choice
+   with `self.predict()`. Reveal the result through visible state. Explain why it
+   happened and where the explanation stops applying. Run the critique in
+   `references/teaching.md` and revise weak beats before rendering.
+   Pair each line with the state before and after it, the action that changes it,
+   and the cue word. Use `references/recipes.md` for layouts. Keep actors in place
+   across replays. Let the viewer see the evidence before narrating the conclusion.
 3. **Write the scene** in the user's working folder (not inside the skill), e.g.
    `./scenes/consistent_hashing.py`:
    ```python
@@ -58,7 +57,9 @@ Skill root: `~/.claude/skills/sysdesign-anim` (on Windows `C:/Users/<you>/.claud
    (macOS/Linux: `.venv/bin/manim`.) To inspect the middle of a video, grab frames:
    `ffmpeg -ss 7.5 -i media/videos/x/480p15/MyScene.mp4 -frames:v 1 f.png`, then Read the PNG.
    Check: nothing overlaps, labels readable, nothing off-frame, arrows don't cross cards,
-   the packet visibly travels the right way.
+   the packet visibly travels the right way. Watch the crucial sequence muted.
+   Can you infer what changed and why? Check that the question holds before the
+   reveal, totals match the trace, and the spoken explanation leaves time to look.
 5. **Final render:** `-qh` (1080p60) or `-qk` (4K). Add `--format=gif` for a GIF.
    Output lands in `./media/videos/<file>/<quality>/`.
 

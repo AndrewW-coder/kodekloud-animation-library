@@ -37,3 +37,4 @@ try:  # narration is optional: needs manim-voiceover + edge-tts
 except ImportError:  # pragma: no cover
     pass
 from .theme import *  # noqa: F401,F403
+from .experiment import Readout, TraceRow, cache_trace

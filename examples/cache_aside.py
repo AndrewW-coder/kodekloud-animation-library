@@ -39,6 +39,6 @@ class CacheAside(SystemDesignScene):
         self.play(round_trip(to_cache, AMBER, GREEN, 0.5))
         self.beat(1)
         self.wipe()
-        self.pros_cons(["Only caches what is read", "Cache can fail safely"],
+        self.pros_cons(["Only caches what is read", "Hits save database reads"],
                        ["First read is slow", "Data can go stale"])
         self.beat(2)

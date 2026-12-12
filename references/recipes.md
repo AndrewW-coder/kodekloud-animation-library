@@ -4,23 +4,30 @@ Each recipe is a list of beats: **heading** · what's on screen · the motion th
 Worked code for the starred ones is in `examples/`.
 
 These are **visual** recipes. They say what to draw, not what to say. Write the explanation
-first with `teaching.md` (lesson arc + the topic's row in "Teaching angles"), then hang these
+first with `teaching.md` (lesson shape + the topic's row in "Teaching angles"), then hang these
 visuals on the script. A recipe beat with no narration reason to exist gets cut.
 
 ## Load balancing ★ (`examples/load_balancer.py`)
 1. **One server, too many users** · users → server · `stream` of packets, then `fail(server)` · "A single machine has a ceiling"
 2. **Add a load balancer** · users → LB card → 3 servers (EDGE arrows) · `draw_all`
 3. Round robin · alternating `send_packet` into LB then to server *i*, `pulse(server)`
+   Pause after equal counts. Give one request nine seconds of work and the others one each. Replace the counts with work totals.
 4. Health checks · `fail(server2)`, its arrow to 0.15 opacity, traffic skips it
-5. Takeaway · `quote("scale out, not up")`
+5. Takeaway · `quote("Can the work be split?")`
 Variants: least-connections (show a counter `mono("3")` above each server), sticky sessions (colour packets per user).
 
-## Caching: cache-aside ★ (`examples/cache_aside.py`)
-miss → DB (slow, longer run_time) → write back to cache (envelope) → hit (fast round_trip, DB dimmed) → pros/cons.
-Related: write-through (app → cache → DB in one line), write-back (DB update delayed, dashed), TTL/eviction (queue icon as LRU list, oldest slot slides out).
+## Caching (`examples/cache_aside_narrated.py`)
+Trace a repeated read and let the app save its first answer. Compare both designs
+with `TraceRow` and `Readout`. Keep each trial cold and all reads sequential.
+Change only the key sequence. Ask for the number of reads before running the
+second trial. Then change the database while leaving the saved copy untouched.
+Reveal the old value, expire the copy, and replay. For a short silent trace use
+`examples/cache_aside.py`.
 
-## Database read replicas ★ (`examples/read_replicas.py`)
-title_card → writes to primary (envelope) → async `fan_out` over dashed edges → reads fan to replicas → replication lag (`flash_edge` RED, dim replica).
+## Database read replicas (`examples/read_replicas.py`)
+Follow one like from 10 to 11. Show the primary, replica and user's screen
+as separate values. Read before replication, then repeat after the update.
+Leave both database values visible while asking what the phone will display.
 
 ## Sharding
 1. One DB overflowing (stack of `document` icons growing, DB `fail`)
@@ -32,6 +39,12 @@ title_card → writes to primary (envelope) → async `fan_out` over dashed edge
 Ring = `Circle(radius=2.2).set_stroke(EDGE)`; nodes as small `server(size=.35)` placed at angles; keys as AMBER dots on the ring; `Rotate`/`MoveAlongPath` a key clockwise to its owner; add a node → only the arc between neighbours changes colour.
 
 ## Message queue / async processing
+Start with five waiting jobs. In each tick three arrive and two finish. After
+two ticks seven wait. Ask if a third worker will empty the queue. Show three
+arrivals and three completions each tick, with seven still waiting. Reduce
+arrivals to two per tick to drain it. Use `Readout` for the backlog and show
+the oldest job leaving first.
+
 producer (server) → `queue(filled=0)` → consumer workers (gear). Packets fill slots (rebuild queue with `filled=n` and `Transform`), workers `pulse` and drain them. Beat 2: consumer `fail` → messages wait safely in queue. Beat 3: add consumers → drains faster.
 
 ## Pub/Sub & fan-out

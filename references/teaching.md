@@ -20,7 +20,7 @@ Sources, all paraphrased (no transcript text is reproduced here):
 
 ## The one rule
 
-**Problem before solution.** A component never appears until the viewer has *seen* the
+**Problem before solution.** In a discovery lesson, introduce a new component after the viewer has *seen* the
 pain it fixes. KodeKloud doesn't open with "a load balancer distributes traffic"; it opens
 with "your app now runs on ten servers, so which one answers when a user opens it?" The
 load balancer then arrives as the answer to a question the viewer is already asking.
@@ -29,27 +29,52 @@ If you can't say what breaks without the thing, you're not ready to explain the 
 
 ---
 
-## The lesson arc (use this for every video)
+## Choose a lesson shape
 
-| # | Beat | What it does | Sounds like |
-|---|------|--------------|-------------|
-| 1 | **Hook** | A concrete situation plus a question. Often a *symptom* the viewer can picture. | "Users are getting logged out, and you didn't change any code. What happened?" |
-| 2 | **Baseline** | The simple setup that works today. Short. | "Right now everything runs on one server." |
-| 3 | **Trace & break** | Follow **one** request step by step, with named actors, to the exact moment it fails. | "Alan logs in on Server One… his next click lands on Server Five… Server Five has never heard of him." |
-| 4 | **Name it** | Give the jargon *after* the viewer has seen the thing. | "Servers that remember things in their own memory are called *stateful*." |
-| 5 | **Fix** | The smallest change that removes the pain. **Replay the same trace**, now succeeding. | "Now both servers read the session from one shared store, and Alan stays logged in." |
-| 6 | **Cost / next problem** | Every fix has a price. Ask "but what happens if…?" This is also the bridge to the next lesson. | "But now the load balancer itself is a single point of failure." |
-| 7 | **Rule of thumb** | One reusable test or heuristic the viewer can apply alone. | "Ask: if this server vanished right now, would any user lose something?" |
-| 8 | **Recap** | 2–3 short points plus a one-line takeaway, using **only words already taught**. | "One machine has a ceiling. A load balancer lets many share the work, and skips the dead ones." |
+Start with a decision the viewer should be able to make. Write down their likely
+first guess and the observation that could change it. Use one of these paths.
 
-Short topics can merge beats (2+3, 6+7), but never skip 1, 3, 5 or 8.
+| Question | Sequence | Example |
+|---|---|---|
+| When does it help? | Baseline, controlled replay, counterexample, decision | Count database reads for repeated photos, then unique photos. |
+| Why did that happen? | Symptom, competing guesses, inspect state, replay, fix | A like disappears. Compare the primary and replica before and after a delayed update. |
+| How would we build it? | Goal, simplest design, stress test, smallest repair, new cost | Give each server equal turns, then vary the cost of one request. |
+| How does it work? | Tiny input, predict one step, reveal the rule, vary the input | Place three keys on a ring and add one server. Which keys move? |
 
-**Multi-part topics** (anything that ends with 3+ components, such as "design a URL
-shortener", Ingress, consensus, a full request path) don't get a longer arc. They **repeat
-beats 3–6 in a loop**, once per component, using one of the three shapes below. Beats 1–2
-happen once at the start and 7–8 once at the end.
+For longer lessons, repeat the relevant sequence when the next question arises.
+Use the multi-part shapes below for organizing several components. Keep a familiar
+actor or request across transitions. A short clip can focus on one surprising step.
 
----
+### Make the evidence visible
+
+1. **Trace one event.** Show the value a user sees and the state producing it.
+   Ask a question with at least two plausible answers. Give all necessary facts.
+2. **Freeze the decision.** Finish the spoken question, hold for two or three
+   seconds with `self.predict()`, then move. Hide answers in titles and captions
+   until the reveal. For a silent clip, put the question on screen.
+3. **Run a fair comparison.** Hold the input fixed when changing the design.
+   Reset initial state between trials. Then hold the design fixed and vary one
+   assumption. Label invented timings as illustrative. Derive counts from events.
+4. **Explain the cause.** Point to a specific difference. "The second request
+   found A here, so this line stayed quiet." Name the technique once it is useful.
+5. **Test the boundary.** Show a case where the obvious rule fails. Finish with a
+   decision a viewer can use elsewhere and a new example they can reason through.
+
+### Script critique
+
+Read the draft as a skeptical beginner. For each weak beat, write the likely
+question, identify the missing evidence, then rewrite the line or change the shot.
+Keep this review internal unless requested.
+
+- If removing a sentence leaves no evidence for its claim, show the missing state.
+- If a title gives away a prediction, delay the title. If the viewer must guess an
+  unstated assumption, supply it first.
+- If a claim says "always" or "never", try to break it. Specify the workload,
+  timing or failure conditions that make the claim true.
+- If a visual merely repeats a label, use it to show cause, elapsed time or a
+  count instead. Cut analogies that require more explanation than the mechanism.
+- If the final question only tests vocabulary, change the workload or constraint
+  and ask the viewer to make a decision. Give a way to check the answer.
 
 ## Techniques (the toolbox)
 
@@ -69,7 +94,7 @@ Say what it *does* in everyday words, then attach the official name:
 Allow at most **one new term per beat**. Define each term the first time it is said, and
 never put an undefined term in a caption or the recap.
 
-### 3. One everyday analogy per concept, mapped onto the picture
+### 3. An optional everyday analogy, mapped onto the picture
 - IP address → a phone number; DNS → the internet's phone book
 - Kubernetes worker nodes → cargo ships carrying containers; control plane → the control
   ship that plans and watches them; scheduler → the port cranes deciding where cargo goes
@@ -298,18 +323,18 @@ Read the script as a beginner who has never heard the topic's name:
 1. After the first 20 seconds, can they say **what problem** this solves?
 2. Is every technical term **defined before or as** it's used? Circle each one.
 3. Is there **one traced request** with named actors before any bulk traffic?
-4. Is there at least **one concrete number** and **one everyday analogy**?
+4. Is there at least one **concrete observation** that supports the **claim**?
 5. Is the **cost** of the solution stated?
 6. Does the recap use **only words the video taught**?
 7. Does every animation **follow the narration**? Nothing should move before it's mentioned
    or after the voice has moved on.
 8. Is every new component **triggered by a specific failure or need** the viewer just saw,
    by a named actor where possible? (No "next, let's add a cache.")
-9. Is there **one pause-and-predict moment** at the most satisfying point, and does every
+9. Is there **a pause-and-predict moment** at the most satisfying point, and does every
    "ignore this for now" get **paid off** before the end?
 10. If two easily confused terms appear, are they **contrasted out loud**?
 
-If any answer is no, fix the script, not the animation.
+Revise weak lines and their matching shots together.
 
 ---
 
@@ -324,7 +349,7 @@ nothing, and the takeaway uses two terms that were never taught.
 **After:** see `examples/load_balancer_narrated.py`. Hook with a symptom → trace Alan's
 request → make the server bigger (vertical) and hit the ceiling → copies of the app
 (horizontal) → "which copy answers?" → load balancer as *just a server that forwards*,
-one public address → round robin with ten-servers-a-hundred-requests arithmetic → health
+one public address → round robin with unequal work → health
 check as "are you alive?" ping → cost: the load balancer can fail too → recap that names
 scale up / scale out *after* both were shown.
 
