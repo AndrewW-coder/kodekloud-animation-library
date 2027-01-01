@@ -1,6 +1,6 @@
 ---
 name: sysdesign-anim
-description: Create animated system-design explainer videos in a KodeKloud-inspired style (near-black canvas, neon line-art component icons, hand-lettered caps titles, tinted cards, packets travelling along thin arrows) using Manim Community Edition plus the bundled `sdanim` helper library. Use when the user wants to animate or visualise a system-design / DevOps / cloud / networking concept (load balancing, caching, sharding, queues, CDNs, replication, rate limiting, microservices, Kubernetes, request flow, CAP, etc.), make an explainer video or GIF of an architecture, or asks for "KodeKloud style" / "system design animation" / "sdanim".
+description: Create animated system-design explainer videos in a KodeKloud-inspired style (near-black canvas, neon line-art component icons, hand-lettered caps titles, tinted cards, packets travelling along thin arrows) using Manim Community Edition plus the bundled `sdanim` helper library. Use when the user wants to animate or visualise a system-design / DevOps / cloud / networking concept (load balancing, caching, sharding, queues, CDNs, replication, rate limiting, microservices, Kubernetes, request flow, CAP, etc.) or an algorithm / data structure (sorting, searching, BFS/DFS, shortest paths, trees, heaps, hash tables), make an explainer video or GIF of an architecture, or asks for "KodeKloud style" / "system design animation" / "sdanim".
 ---
 
 # sysdesign-anim
@@ -13,6 +13,7 @@ Turn a system-design idea into a short, narrated-looking Manim video in a recogn
 | `sdanim/` | Python library: theme, icons, connectors + packet animations, layouts, base scene |
 | `examples/` | Complete, rendering scenes to copy from (`load_balancer.py`, `load_balancer_narrated.py`, `cache_aside.py`, `read_replicas.py`, `gallery.py`) |
 | `references/teaching.md` | **How to explain** (KodeKloud + 3Blue1Brown teaching methods): lesson arc, techniques, clarity check, per-topic hooks/analogies/numbers. **Read before writing any script.** |
+| `references/algorithms.md` | **Step-by-step method for algorithms and data structures** (from Michael Sambol's channel): one-word anchor, trace, silent replay, code walk, cost. **Read it as well as `teaching.md` for any algorithm topic.** |
 | `references/style-guide.md` | The visual language: palette roles, typography, motion, pacing. **Read before designing a scene.** |
 | `references/api.md` | Every helper with signature and example. **Read before writing code.** |
 | `references/recipes.md` | Storyboards for ~15 common system-design topics. Check it for the topic at hand. |
@@ -23,7 +24,8 @@ Skill root: `~/.claude/skills/sysdesign-anim` (on Windows `C:/Users/<you>/.claud
 
 ## Workflow
 
-1. **Plan the explanation.** Read `references/teaching.md`. Share a short outline with
+1. **Plan the explanation.** Read `references/teaching.md`, plus `references/algorithms.md`
+   for an algorithm or data structure. Share a short outline with
    the viewer's starting knowledge, one question they should be able to answer by the end,
    a likely wrong guess, the evidence that will resolve it and a new case to try.
    Choose a lesson shape to fit the question. See `examples/cache_aside_narrated.py`

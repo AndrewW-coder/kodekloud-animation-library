@@ -87,5 +87,14 @@ Use for anything whose value is "one place instead of many" (Ingress, API gatewa
 3. **Every 2–3 components** · `self.checkpoint([...])`
 4. **End** · `self.roll_call([(node, "one job"), ...])`, then `quote` the rule of thumb
 
+## Algorithm trace (sorting, searching, graphs, trees)
+Method, per-topic bookkeeping and a tested scene are in `algorithms.md`.
+1. **Anchor** · title as an equation, "BFS = queue" · the input appears underneath
+2. **Trace** · data in the centre, bookkeeping in a fixed corner · both change in the same `play`
+3. **Silent replay** · the same steps outside any `say()`, about 1–2 s each, counter still running
+4. **Check** · finished state GREEN · tick off the rule
+5. **Code** · `mono()` lines with a RED arrow that moves on bookmarks
+6. **Cost** · point at what was counted, then `Transform` to a large input
+
 ## Interview framing (meta)
 `people()` in the corners, `panel()`, `quote("will the answer change my design?")`. Good for "requirements → estimates → design" beats.

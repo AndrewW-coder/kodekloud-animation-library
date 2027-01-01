@@ -15,6 +15,8 @@ Sources, all paraphrased (no transcript text is reproduced here):
   codes?*, *But what is a neural network?*, *But what is the Fourier Transform?*,
   *Transformers, the tech behind LLMs* and *Vectors* (Essence of linear algebra, ch. 1).
   3b1b contributes ways of **motivating** an idea; keep KodeKloud's brisk **pacing**.
+- Michael Sambol's algorithm videos shape the separate guide for procedures on small data:
+  see `algorithms.md`.
 
 ---
 
@@ -40,6 +42,7 @@ first guess and the observation that could change it. Use one of these paths.
 | Why did that happen? | Symptom, competing guesses, inspect state, replay, fix | A like disappears. Compare the primary and replica before and after a delayed update. |
 | How would we build it? | Goal, simplest design, stress test, smallest repair, new cost | Give each server equal turns, then vary the cost of one request. |
 | How does it work? | Tiny input, predict one step, reveal the rule, vary the input | Place three keys on a ring and add one server. Which keys move? |
+| How do I run this algorithm? | One-word anchor, rule, narrated trace, silent replay, code, cost (`algorithms.md`) | Quick sort is "pivot". Place one, check the rule, watch the rest. |
 
 For longer lessons, repeat the relevant sequence when the next question arises.
 Use the multi-part shapes below for organizing several components. Keep a familiar

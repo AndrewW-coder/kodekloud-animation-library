@@ -66,5 +66,6 @@ Rules:
 ## Pacing
 - Brisk: most animations 0.4–1.0 s; `beat()` pauses 0.5–1.0 s; hold 1.5–2 s on a takeaway.
 - A beat ≈ 6–12 s. A topic video ≈ 45–120 s (5–10 beats).
+  Algorithm traces run 2–4 minutes (see `algorithms.md`).
 - Pattern per beat: **title → draw diagram → caption → motion that proves it → beat**.
 - End with a takeaway: `quote("…")` or `pros_cons([...], [...])`.

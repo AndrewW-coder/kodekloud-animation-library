@@ -23,6 +23,7 @@ the video for you.
 | `sdanim/pronounce.py` | Makes the voice say tech words right: API → "A P I", QR → "Q R", k8s → "Kubernetes", 50ms → "50 milliseconds" |
 | `references/teaching.md` | Lesson shapes, script critique, visual experiments and topic-specific questions |
 | `sdanim/experiment.py` | Changing values, event rows and a reproducible cache simulation |
+| `references/algorithms.md` | How to explain algorithms and data structures: trace, silent replay, code walk, cost |
 | `references/style-guide.md` | The visual language: palette roles, typography, motion, pacing |
 | `references/api.md` | Every helper with its signature |
 | `references/recipes.md` | Visual storyboards for about 15 system-design topics |
