@@ -1,6 +1,7 @@
 # Algorithms and data structures: the step-by-step method
 
-Use this with `teaching.md` when the topic is **a procedure on a small piece of data**:
+This applies the core method in `teaching.md` (*Making the unfamiliar familiar*) to one kind
+of topic. Read that first. Use this as well when the topic is **a procedure on a small piece of data**:
 sorting, searching, graph traversal, shortest paths, trees, heaps, hash tables. System
 design asks "why does this component exist?". An algorithm video asks "**could you run this
 by hand?**" That is the finish line for everything below.

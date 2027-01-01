@@ -21,7 +21,7 @@ the video for you.
 | `sdanim/` | The Python library: theme, ~30 line-art icons, connectors and packet animations, layouts, a base scene, narration |
 | `sdanim/voice.py` | `NarratedScene` + `with self.say("..."):` for a voiceover synced to the animation (Microsoft Edge neural voices, word-level bookmarks) |
 | `sdanim/pronounce.py` | Makes the voice say tech words right: API → "A P I", QR → "Q R", k8s → "Kubernetes", 50ms → "50 milliseconds" |
-| `references/teaching.md` | Lesson shapes, script critique, visual experiments and topic-specific questions |
+| `references/teaching.md` | **How to make an unfamiliar idea click, on any topic**, plus lesson shapes, script critique, visual experiments and topic-specific questions |
 | `sdanim/experiment.py` | Changing values, event rows and a reproducible cache simulation |
 | `references/algorithms.md` | How to explain algorithms and data structures: trace, silent replay, code walk, cost |
 | `references/style-guide.md` | The visual language: palette roles, typography, motion, pacing |

@@ -15,8 +15,8 @@ Sources, all paraphrased (no transcript text is reproduced here):
   codes?*, *But what is a neural network?*, *But what is the Fourier Transform?*,
   *Transformers, the tech behind LLMs* and *Vectors* (Essence of linear algebra, ch. 1).
   3b1b contributes ways of **motivating** an idea; keep KodeKloud's brisk **pacing**.
-- Michael Sambol's algorithm videos shape the separate guide for procedures on small data:
-  see `algorithms.md`.
+- Michael Sambol's videos (captions of 22) supply the core method, *Making the unfamiliar
+  familiar*. `algorithms.md` applies it to procedures on small data.
 
 ---
 
@@ -28,6 +28,60 @@ with "your app now runs on ten servers, so which one answers when a user opens i
 load balancer then arrives as the answer to a question the viewer is already asking.
 
 If you can't say what breaks without the thing, you're not ready to explain the thing.
+
+---
+
+## Making the unfamiliar familiar (any topic)
+
+This is the core method. It works for a protocol, a law, a medical idea or a piece of code.
+It comes from asking what Michael Sambol does, whatever the topic, when viewers have never
+met the idea. The algorithm-specific version is in `algorithms.md`.
+
+The principle: **a new idea is a familiar idea plus one difference.** Find both before
+writing anything. If you can't name the familiar part, you have picked the wrong start.
+
+| Move | What to do | Where he does it |
+|---|---|---|
+| 1. Start on known ground | Recap the nearest thing the audience already has, in a sentence or two | Opens B-trees with search trees, then red-black trees; opens hash tables with a plain lookup array |
+| 2. Break it | Show the case the known thing can't handle. Change as little as possible | Search tree: feed it bad input and it becomes a list. Dijkstra: make *one* edge negative and the answer is wrong |
+| 3. Add the one difference | The new idea is the smallest change that fixes that case | "DFS is BFS with a stack"; a hash function squeezes the too-big array |
+| 4. Give a handle | One word or picture to hang the rest on | "When you think of quicksort, think *pivot*"; rotation cases named "triangle" and "line" for how they look |
+| 5. Define lightly, then show | One plain sentence, and a promise that the example will make it clear. Then go straight there | Defines "augmenting path", says you'll see what it means, and points back when one appears |
+| 6. Work one real case | Small, specific and complete, with its state visible. Easiest case first, one new complication at a time | Inserts one node, then one that breaks nothing, then one that breaks a rule, then a chain of three fixes |
+| 7. Check it against the claim | Go back to what you said would be true and point at each part | Returns to the three pivot conditions and ticks them off |
+| 8. Let go | Explain fully once, lightly the second time, then leave a case for the audience | "You see the pattern", then the rest plays in silence |
+| 9. Add the fine print last | Limits, exceptions and real-world caveats, once the main idea stands | Big-O ignores constants; the video ends by saying constants do matter in practice |
+
+Three habits run through all nine:
+
+- **Answer the doubt when it occurs.** "You may wonder why it's red." "Your steps may differ
+  from mine; the result won't." Ask at each step what a newcomer would be uneasy about.
+- **When it gets hard, return to one fixed truth.** At the confusing backward edge he restates
+  the one rule that always holds (flow in equals flow out) and reads the step through it.
+- **Fence the scope.** Say what you're skipping and that it exists. One question per
+  explanation; a second question gets its own.
+
+**Don't copy his weak spots.** He sometimes says "simple" about things that aren't, lists
+properties before giving a reason to want them (red-black trees), and states a cost without
+showing where it comes from. Skip "simply" and "just" when the step is hard, and give the
+reason before the rules.
+
+### The same moves on other topics
+
+| Topic | Known ground | Where it breaks | The one difference | Handle | One case |
+|---|---|---|---|---|---|
+| OAuth | Giving an app your password | It can do everything, and you can't take it back from one app | Give it a limited pass instead | valet key | A print shop may read one photo album; you cancel the pass and the password never changed |
+| Noise cancelling | Blocking sound with padding | A low engine hum gets through | Play the hum's mirror image so the two cancel | push against pull | One wave goes up 3 as the other goes down 3, leaving 0; then why sudden sounds are harder |
+| Real vs nominal pay | A raise means you're richer | Pay up 3%, prices up 5% | Measure pay in what it buys | baskets, not dollars | $100 buys 20 baskets at $5; $103 at $5.25 buys about 19.6 |
+
+### Plan it in six lines before the script
+
+1. They already know: …
+2. It fails when: …
+3. The one difference: …
+4. Handle: …
+5. The case I'll work, and the next one they can try: …
+6. Doubt they'll have at the hardest step, and the fixed truth that settles it: …
 
 ---
 
@@ -323,6 +377,8 @@ trunk to hang later details on, and sets up the next video.
 
 Read the script as a beginner who has never heard the topic's name:
 
+0. Does it start from something they **already know**, and is the new idea stated as **one
+   difference** from it?
 1. After the first 20 seconds, can they say **what problem** this solves?
 2. Is every technical term **defined before or as** it's used? Circle each one.
 3. Is there **one traced request** with named actors before any bulk traffic?

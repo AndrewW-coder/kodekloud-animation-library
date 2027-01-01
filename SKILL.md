@@ -24,8 +24,9 @@ Skill root: `~/.claude/skills/sysdesign-anim` (on Windows `C:/Users/<you>/.claud
 
 ## Workflow
 
-1. **Plan the explanation.** Read `references/teaching.md`, plus `references/algorithms.md`
-   for an algorithm or data structure. Share a short outline with
+1. **Plan the explanation.** Read `references/teaching.md` and fill in its six-line plan
+   (what they know, where it fails, the one difference, a handle, the case, the doubt).
+   Add `references/algorithms.md` for an algorithm or data structure. Share a short outline with
    the viewer's starting knowledge, one question they should be able to answer by the end,
    a likely wrong guess, the evidence that will resolve it and a new case to try.
    Choose a lesson shape to fit the question. See `examples/cache_aside_narrated.py`
